@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
+    }
+
+    /* ── LIGHT ────────────────────────────────── */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg:      #f6f8fa;
+        --bg2:     #eaeef2;
+        --bg3:     #ffffff;
+        --text:    #24292f;
+        --muted:   #6e7781;
+        --accent:  #0969da;
+        --green:   #1a7f37;
+        --red:     #cf222e;
+        --border:  #d0d7de;
+        --caret:   #0969da;
+        --hover:   #ddf4ff;
+      }
+    }
+
+    /* ── DARK ─────────────────────────────────── */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #0d1117;
+        --bg2:     #161b22;
+        --bg3:     #1c2128;
+        --text:    #c9d1d9;
+        --muted:   #8b949e;
+        --accent:  #58a6ff;
+        --green:   #3fb950;
+        --red:     #f78166;
+        --border:  #30363d;
+        --caret:   #3fb950;
+        --hover:   #1f3049;
+      }
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      min-height: 100vh;
+    }
+
+    /* ── DATE ─────────────────────────────────── */
+    #date {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── CLOCK ────────────────────────────────── */
+    #clock {
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.52em;
+      height: 0.9em;
+      background: var(--caret);
+      margin-left: 0.12em;
+      animation: blink 1.1s step-end infinite;
+      border-radius: 1px;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── SEARCH ───────────────────────────────── */
+    .search-outer {
+      position: relative;
+      width: min(600px, 90vw);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.6rem 1rem;
+      transition: border-color 0.15s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .ps1 {
+      color: var(--green);
+      user-select: none;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    #q {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      flex: 1;
+      caret-color: var(--caret);
+      min-width: 0;
+    }
+
+    #q::placeholder { color: var(--muted); }
+
+    /* ── AUTOCOMPLETE ─────────────────────────── */
+    #ac-list {
+      display: none;
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 0;
+      right: 0;
+      background: var(--bg2);
+      border: 1px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 3px 3px;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    #ac-list.open { display: block; }
+
+    .ac-item {
+      padding: 0.42rem 1rem;
+      cursor: pointer;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text);
+      transition: background 0.1s;
+    }
+
+    .ac-item::before {
+      content: '›';
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .ac-item:hover,
+    .ac-item.sel {
+      background: var(--hover);
+      color: var(--accent);
+    }
+
+    .ac-item.sel::before { color: var(--accent); }
+
+    /* ── ENGINE ROW ───────────────────────────── */
+    .engine-row {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .engine-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      transition: color 0.15s, background 0.15s, border 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .engine-btn:hover { color: var(--text); }
+
+    .engine-btn.active {
+      color: var(--accent);
+      background: var(--bg2);
+      border-color: var(--border);
+    }
+
+    /* ── LINKS ────────────────────────────────── */
+    .links-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    #links-row {
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 600px;
+    }
+
+    .link-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .link-wrap a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      transition: color 0.15s;
+    }
+
+    .link-wrap a::before {
+      content: '~/';
+      color: var(--green);
+      opacity: 0.6;
+    }
+
+    .link-wrap a:hover { color: var(--accent); }
+
+    /* delete button */
+    .link-del {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 0.65rem;
+      line-height: 1;
+      padding: 1px 3px;
+      border-radius: 2px;
+      transition: color 0.15s;
+    }
+
+    .link-del:hover { color: var(--red); }
+    body.edit-mode .link-del { display: inline; }
+
+    /* add-link inline form */
+    #add-form {
+      display: none;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    body.edit-mode #add-form { display: flex; }
+
+    #add-form input {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      outline: none;
+      width: 130px;
+      transition: border-color 0.15s;
+    }
+
+    #add-form input:focus { border-color: var(--accent); }
+    #add-form input::placeholder { color: var(--muted); }
+
+    .btn-sm {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .btn-sm:hover { color: var(--text); border-color: var(--accent); }
+    .btn-sm.accent { color: var(--accent); }
+
+    /* edit toggle */
+    #edit-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      padding: 0;
+      transition: color 0.15s;
+      opacity: 0.5;
+    }
+
+    #edit-toggle:hover { opacity: 1; color: var(--accent); }
+    body.edit-mode #edit-toggle { opacity: 1; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="date"></div>
+
+  <div>
+    <span id="clock">00:00:00</span><span class="cursor"></span>
+  </div>
+
+  <div class="search-outer">
+    <form class="search-box" id="sf" autocomplete="off">
+      <span class="ps1">vlad@arch&nbsp;~&nbsp;$&nbsp;</span>
+      <input id="q" type="text" placeholder="search or navigate…"
+             autofocus spellcheck="false" autocomplete="off">
+    </form>
+    <div id="ac-list"></div>
+  </div>
+
+  <div class="engine-row">
+    <button class="engine-btn active" data-engine="google">google</button>
+    <button class="engine-btn" data-engine="ddg">ddg</button>
+    <button class="engine-btn" data-engine="github">github</button>
+    <button class="engine-btn" data-engine="so">stack overflow</button>
+  </div>
+
+  <div class="links-section">
+    <div id="links-row"></div>
+
+    <div id="add-form">
+      <input id="add-name" type="text" placeholder="name" maxlength="30">
+      <input id="add-url"  type="text" placeholder="https://…">
+      <button type="button" class="btn-sm accent" id="add-confirm">+ add</button>
+    </div>
+
+    <button id="edit-toggle">[edit links]</button>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

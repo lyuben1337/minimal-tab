@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal Tab",
+  "version": "2.0",
+  "description": "Minimalist new tab for Linux devs. Auto dark/light, autocomplete, custom bookmarks.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "host_permissions": [
+    "https://suggestqueries.google.com/*",
+    "https://duckduckgo.com/*"
+  ],
+  "permissions": []
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal Tab [DEV]",
+  "version": "2.0",
+  "description": "DEV build — auto-reloads on file change via dev.py",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "sw-dev.js"
+  },
+  "host_permissions": [
+    "http://localhost:9999/*",
+    "https://suggestqueries.google.com/*",
+    "https://duckduckgo.com/*"
+  ],
+  "permissions": []
+}

@@ -24,6 +24,7 @@ build:
 	@echo "\033[32mBUILD\033[0m  manifest.json ← manifest.prod.json"
 	@rm -f ../minimal-tab.zip
 	@cd .. && zip -r minimal-tab.zip minimal-tab/ \
+		--exclude "minimal-tab/.git/*" \
 		--exclude "minimal-tab/sw-dev.js" \
 		--exclude "minimal-tab/dev.py" \
 		--exclude "minimal-tab/Makefile" \

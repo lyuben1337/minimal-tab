@@ -1,16 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Minimal Tab [DEV]",
+  "name": "Minimal Tab",
   "version": "2.0",
-  "description": "DEV build — auto-reloads on file change via dev.py",
+  "description": "Minimalist new tab for Linux devs. Auto dark/light, autocomplete, custom bookmarks.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
-  "background": {
-    "service_worker": "sw-dev.js"
-  },
   "host_permissions": [
-    "http://localhost:9999/*",
     "https://suggestqueries.google.com/*",
     "https://duckduckgo.com/*"
   ],

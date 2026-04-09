@@ -1,0 +1,44 @@
+#ac-list {
+  display: none;
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 3px 3px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+#ac-list.open {
+  display: block;
+}
+
+.ac-item {
+  padding: 0.42rem 1rem;
+  cursor: pointer;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  transition: background 0.1s;
+}
+
+.ac-item::before {
+  content: '›';
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ac-item:hover,
+.ac-item.sel {
+  background: var(--hover);
+  color: var(--accent);
+}
+
+.ac-item.sel::before {
+  color: var(--accent);
+}

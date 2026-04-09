@@ -1,0 +1,131 @@
+#settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+#settings-overlay.open {
+  display: flex;
+}
+
+#settings-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: min(580px, 92vw);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Header ──────────────────────────────────── */
+#settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#settings-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+#settings-title::before {
+  content: '~/';
+  color: var(--green);
+  opacity: 0.7;
+}
+
+#settings-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1;
+  padding: 0 0.2rem;
+  transition: color 0.15s;
+}
+
+#settings-close:hover {
+  color: var(--red);
+}
+
+/* ── Textarea ─────────────────────────────────── */
+#settings-json {
+  background: var(--bg);
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  padding: 1rem;
+  resize: none;
+  height: 300px;
+  width: 100%;
+  caret-color: var(--caret);
+  tab-size: 2;
+}
+
+/* ── Error ────────────────────────────────────── */
+#settings-error {
+  min-height: 1.5rem;
+  padding: 0.25rem 1rem;
+  font-size: 0.72rem;
+  color: var(--red);
+  font-family: var(--font);
+  border-top: 1px solid transparent;
+}
+
+#settings-error:not(:empty) {
+  border-top-color: var(--border);
+}
+
+/* ── Footer ───────────────────────────────────── */
+#settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.settings-left {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ── Open button (fixed bottom) ───────────────── */
+#settings-open {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  padding: 0;
+  opacity: 0.5;
+  transition: color 0.15s, opacity 0.15s;
+}
+
+#settings-open:hover {
+  opacity: 1;
+  color: var(--accent);
+}

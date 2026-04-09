@@ -1,0 +1,28 @@
+.engine-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.engine-btn {
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.engine-btn:hover {
+  color: var(--text);
+}
+
+.engine-btn.active {
+  color: var(--accent);
+  background: var(--bg2);
+  border-color: var(--border);
+}

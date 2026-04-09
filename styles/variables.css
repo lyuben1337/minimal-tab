@@ -1,0 +1,35 @@
+:root {
+  --font: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:     #f6f8fa;
+    --bg2:    #eaeef2;
+    --bg3:    #ffffff;
+    --text:   #24292f;
+    --muted:  #6e7781;
+    --accent: #0969da;
+    --green:  #1a7f37;
+    --red:    #cf222e;
+    --border: #d0d7de;
+    --caret:  #0969da;
+    --hover:  #ddf4ff;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:     #0d1117;
+    --bg2:    #161b22;
+    --bg3:    #1c2128;
+    --text:   #c9d1d9;
+    --muted:  #8b949e;
+    --accent: #58a6ff;
+    --green:  #3fb950;
+    --red:    #f78166;
+    --border: #30363d;
+    --caret:  #3fb950;
+    --hover:  #1f3049;
+  }
+}

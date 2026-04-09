@@ -1,0 +1,54 @@
+.links-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+#links-row {
+  display: flex;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+}
+
+#links-row a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  transition: color 0.15s;
+}
+
+#links-row a::before {
+  content: '~/';
+  color: var(--green);
+  opacity: 0.6;
+}
+
+#links-row a:hover {
+  color: var(--accent);
+}
+
+/* ── Shared small button ──────────────────────── */
+.btn-sm {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-sm:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.btn-sm.accent {
+  color: var(--accent);
+}
